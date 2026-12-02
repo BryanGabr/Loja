@@ -123,7 +123,7 @@ public class Main {
 
                     case 6:
                         try {
-                            System.out.printf("\n%s \n\n", lojaService.listarProdutosComCategoria());
+                            System.out.printf("\n%s \n\n", lojaService.listarProdutos());
                         } catch (SQLException e) {
                             throw new RuntimeException(e.getMessage());
                         }

@@ -33,10 +33,6 @@ public class LojaService {
         return lojaRepository.listarProdutos();
     }
 
-    public ArrayList<Produto> listarProdutosComCategoria() throws SQLException {
-        return lojaRepository.listarProdutosComCategoria();
-    }
-
     public Produto buscarProducePorId(int id) throws SQLException {
         if (id <= 0)
             throw new IllegalArgumentException("Id inválido.");
@@ -94,8 +90,6 @@ public class LojaService {
             if (categoriaId <= 0)
                 throw new IllegalArgumentException("ID inválido.");
         }
-
-        if (categoriaId == null) throw new NullPointerException("ID inválido. Não é possível ID nulo.");
 
         return lojaRepository.atualizarProduto(id, categoriaId);
     }
