@@ -286,7 +286,7 @@ public class Main {
         System.out.print("ID categoria: ");
         Integer categoria = retornaInt(input);
 
-        if (lojaService.atualizarProduto(id, categoria) > 0) {
+        if (lojaService.atualizarCategoriaIdProduto(id, categoria) > 0) {
             System.out.println("Categoria Atualizado.");
         } else {
             System.out.println("Não foi possível atualizar o categoria.");

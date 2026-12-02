@@ -125,6 +125,7 @@ public class LojaRepository {
                 conn.commit();
             } catch (SQLException e) {
                 conn.rollback();
+                throw e;
             }
         }
         return linhas;
@@ -146,6 +147,7 @@ public class LojaRepository {
                 conn.commit();
             } catch (SQLException e) {
                 conn.rollback();
+                throw e;
             }
         }
         return linhas;
@@ -167,6 +169,7 @@ public class LojaRepository {
                 conn.commit();
             } catch (SQLException e) {
                 conn.rollback();
+                throw e;
             }
         }
         return linhas;

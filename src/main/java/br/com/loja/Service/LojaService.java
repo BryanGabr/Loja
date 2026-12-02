@@ -18,9 +18,10 @@ public class LojaService {
             throw new IllegalArgumentException("Nome inválido. Nome não pode está em branco ou conter espaço.");
 
         if (categoriaId != null){
-            if (categoriaId <= 0)
-                throw new IllegalArgumentException("Id inválido.");
+            if (categoriaId < 0)
+                throw new IllegalArgumentException("ID inválido.");
         }
+        if (categoriaId == 0) categoriaId = null;
 
 
         if (preco == null || preco.compareTo(new BigDecimal(0)) <= 0)
@@ -87,9 +88,11 @@ public class LojaService {
         if (categoriaId != null){
             if (categoriaId < 0)
                 throw new IllegalArgumentException("ID inválido.");
-        } else categoriaId = null;
+        }
+
+        if (categoriaId == 0) categoriaId = null;
 
 
-        return lojaRepository.atualizarProduto(id, categoriaId);
+        return lojaRepository.atualizarCategoriaIdProduto(id, categoriaId);
     }
 }
