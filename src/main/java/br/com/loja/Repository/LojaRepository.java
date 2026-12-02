@@ -66,37 +66,6 @@ public class LojaRepository {
         return produtoArrayList;
     }
 
-    public ArrayList<Produto> listarProdutosComCategoria() throws SQLException {
-        ArrayList<Produto> produtoArrayList = new ArrayList<>();
-
-        String sql = "SELECT PRODUTO.ID, PRODUTO.NOME, PRODUTO.PRECO, PRODUTO.ESTOQUE, PRODUTO.CATEGORIA_ID, CATEGORIA.NOME FROM PRODUTO LEFT JOIN CATEGORIA ON PRODUTO.CATEGORIA_ID = CATEGORIA.ID";
-
-        try (Connection conn = conexao(); PreparedStatement ps = conn.prepareStatement(sql)) {
-            try (ResultSet rs = ps.executeQuery()) {
-
-                while (rs.next()) {
-
-                    int id = rs.getInt(1);
-                    String nome = rs.getString(2);
-                    BigDecimal preco = rs.getBigDecimal(3);
-                    int estoque = rs.getInt(4);
-                    Integer categoriaId = rs.getInt(5);
-
-                    if (rs.wasNull()) categoriaId = null;
-
-                    String categoriaNome = rs.getString(6);
-
-                    if (categoriaId != null) {
-                        produtoArrayList.add(new Produto(id, nome, preco, estoque, new Categoria(categoriaId, categoriaNome)));
-                    } else {
-                        produtoArrayList.add(new Produto(id, nome, preco, estoque, null));
-                    }
-
-                }
-            }
-        }
-        return produtoArrayList;
-    }
 
     public Produto buscarProdutoPorId(int id) throws SQLException {
         String sql = "SELECT PRODUTO.ID, PRODUTO.NOME, PRODUTO.PRECO, PRODUTO.ESTOQUE, PRODUTO.CATEGORIA_ID, CATEGORIA.NOME FROM PRODUTO LEFT JOIN CATEGORIA ON PRODUTO.CATEGORIA_ID = CATEGORIA.ID WHERE PRODUTO.ID = ?";
@@ -206,7 +175,7 @@ public class LojaRepository {
     public int atualizarCategoriaIdProduto(int id, Integer categoriaId) throws SQLException {
         String sql = "UPDATE PRODUTO SET CATEGORIA_ID = ? WHERE ID = ?";
 
-        int linhas = 0;
+        int linhas;
 
         try (Connection conn = conexao(); PreparedStatement ps = conn.prepareStatement(sql)){
             conn.setAutoCommit(false);
