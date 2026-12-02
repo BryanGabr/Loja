@@ -83,13 +83,12 @@ public class LojaService {
     }
 
     public int atualizarCategoriaIdProduto(int id, Integer categoriaId) throws SQLException {
-        if (id <= 0)
-            throw new IllegalArgumentException("ID inválido.");
 
         if (categoriaId != null){
-            if (categoriaId <= 0)
+            if (categoriaId < 0)
                 throw new IllegalArgumentException("ID inválido.");
-        }
+        } else categoriaId = null;
+
 
         return lojaRepository.atualizarProduto(id, categoriaId);
     }

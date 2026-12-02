@@ -5,6 +5,7 @@ import br.com.loja.Service.LojaService;
 
 import java.math.BigDecimal;
 import java.sql.SQLException;
+import java.util.InputMismatchException;
 import java.util.Scanner;
 
 public class Main {
@@ -18,8 +19,8 @@ public class Main {
 
         try {
             do {
-                opcao = menu(input);
-                input.nextLine();
+                menu();
+                opcao = retornaInt(input);
                 System.out.println();
 
                 switch (opcao) {
@@ -67,8 +68,8 @@ public class Main {
                         } while (id == 0);
 
                         do {
-                            opcaoAtualizar = menuAtualizar(input);
-                            input.nextLine();
+                            menuAtualizar();
+                            opcaoAtualizar = retornaInt(input);
 
                             switch (opcaoAtualizar) {
                                 case 1:
@@ -145,7 +146,7 @@ public class Main {
         input.close();
     }
 
-    public static int menu(Scanner input) {
+    public static void menu() {
         System.out.println();
         System.out.print("========== SISTEMA LOJA ==========\n");
         System.out.println();
@@ -158,7 +159,38 @@ public class Main {
         System.out.println("0 - Sair");
         System.out.println();
         System.out.print("Escolha uma opção: ");
-        return input.nextInt();
+    }
+
+    public static int retornaInt(Scanner input) {
+        int num = 0;
+        boolean valido = false;
+        while (!valido){
+            try {
+                num = input.nextInt();
+                input.nextLine();
+                valido = true;
+            } catch (InputMismatchException e) {
+                System.out.println("Entrada inválida. Digite um número inteiro.");
+                input.nextLine();
+            }
+        }
+        return num;
+    }
+
+    public static BigDecimal retornaBigDecimal(Scanner input) {
+        BigDecimal valor = null;
+        boolean valido = false;
+        while (!valido){
+            try {
+                valor = input.nextBigDecimal();
+                input.nextLine();
+                valido = true;
+            } catch (InputMismatchException e) {
+                System.out.println("Entrada inválida. Digite um valor.");
+                input.nextLine();
+            }
+        }
+        return valor;
     }
 
     public static void adicionarProduto(Scanner input, LojaService lojaService) throws IllegalArgumentException, SQLException {
@@ -166,15 +198,13 @@ public class Main {
         String nomeProduto = input.nextLine();
 
         System.out.print("Preço: ");
-        BigDecimal preco = input.nextBigDecimal();
+        BigDecimal preco = retornaBigDecimal(input);
 
         System.out.print("Quantidade: ");
-        int quantidade = input.nextInt();
-        input.nextLine();
+        int quantidade = retornaInt(input);
 
         System.out.print("Id da categoria: ");
-        Integer categoriaId = input.nextInt();
-        input.nextLine();
+        Integer categoriaId = retornaInt(input);
 
         if (lojaService.adicionarProduto(nomeProduto, preco, quantidade, categoriaId) > 0) {
             System.out.println("Produto adicionado com sucesso.");
@@ -187,8 +217,7 @@ public class Main {
 
     public static Produto buscarProdutoPorId(Scanner input, LojaService lojaService) throws SQLException, IllegalArgumentException {
         System.out.print("ID: ");
-        int id = input.nextInt();
-        input.nextLine();
+        int id = retornaInt(input);
 
         return lojaService.buscarProducePorId(id);
 
@@ -196,8 +225,7 @@ public class Main {
 
     public static void excluirProdutoPorId(Scanner input, LojaService lojaService) throws SQLException, IllegalArgumentException {
         System.out.print("ID: ");
-        int id = input.nextInt();
-        input.nextLine();
+        int id = retornaInt(input);
 
         if (lojaService.excluirProdutoPorId(id) > 0) {
             System.out.println("Produto excluido com sucesso.");
@@ -206,7 +234,7 @@ public class Main {
         }
     }
 
-    public static int menuAtualizar(Scanner input) {
+    public static void menuAtualizar() {
         System.out.print("========== ATUALIZAR PRODUTO ==========\n");
         System.out.println();
         System.out.println("1 - Atualizar nome");
@@ -215,7 +243,6 @@ public class Main {
         System.out.println("4 - Atualizar categoria");
         System.out.println("0 - sair");
         System.out.print("Escolha opção: ");
-        return input.nextInt();
 
     }
 
@@ -233,7 +260,7 @@ public class Main {
 
     public static void atualizarPreco(Scanner input, LojaService lojaService, int id) throws SQLException, IllegalArgumentException {
         System.out.print("Preço: ");
-        BigDecimal preco = input.nextBigDecimal();
+        BigDecimal preco = retornaBigDecimal(input);
 
         if (lojaService.atualizarProduto(id, preco) > 0) {
             System.out.println("Preço Atualizado.");
@@ -245,7 +272,7 @@ public class Main {
 
     public static void atualizarEstoque(Scanner input, LojaService lojaService, int id) throws SQLException, IllegalArgumentException {
         System.out.print("Estoque: ");
-        int estoque = input.nextInt();
+        int estoque = retornaInt(input);
 
         if (lojaService.atualizarProduto(id, estoque) > 0) {
             System.out.println("Estoque Atualizado.");
@@ -257,7 +284,7 @@ public class Main {
 
     public static void atualizarCategoria(Scanner input, LojaService lojaService, int id) throws SQLException, IllegalArgumentException {
         System.out.print("ID categoria: ");
-        int categoria = input.nextInt();
+        Integer categoria = retornaInt(input);
 
         if (lojaService.atualizarProduto(id, categoria) > 0) {
             System.out.println("Categoria Atualizado.");
